@@ -37,7 +37,10 @@ runs:
       echo params=$params >> $GITHUB_OUTPUT  
 
   - name: Install Terraform
-    uses: hashicorp/setup-terraform@v3   
+    uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+    with:
+      # Fixed CLI version (HCSEC-2026-64): never auto-upgrade. Change deliberately, together with callers' required_version.
+      terraform_version: 1.15.7
   
   - name: Terraform Destroy
     shell: bash
