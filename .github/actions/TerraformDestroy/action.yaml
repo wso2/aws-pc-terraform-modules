@@ -17,6 +17,10 @@ inputs:
   pc_deployment_parameter:
     description: 'SSM Config Parameter'
     required: true
+  terraform_version:
+    description: 'Terraform CLI version to install (e.g. 1.15.7). Pin an exact version; defaults to latest for backward compatibility.'
+    required: false
+    default: 'latest'
     
 runs:
   using: "composite"
@@ -37,7 +41,9 @@ runs:
       echo params=$params >> $GITHUB_OUTPUT  
 
   - name: Install Terraform
-    uses: hashicorp/setup-terraform@v3   
+    uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+    with:
+      terraform_version: ${{ inputs.terraform_version }}
   
   - name: Terraform Destroy
     shell: bash
